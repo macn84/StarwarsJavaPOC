@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    pom.xml  (Project Object Model)
+
+    This is the build configuration file for the Star Wars Browser Java project.
+    It is read by Maven — the tool that compiles, tests, and packages the application.
+
+    Think of it as a recipe card that tells Maven:
+      - What this project is called and what version it is.
+      - Which external libraries (dependencies) the project needs to work.
+      - How to build and package the finished application into a runnable file.
+
+    You do not need to touch this file unless you want to:
+      - Add or remove a library dependency.
+      - Change the Java version requirement.
+      - Adjust how the project is built or packaged.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!-- The version of the POM format itself. Always 4.0.0 for Maven 2+. -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Parent project: Spring Boot Starter Parent.
+
+        By declaring this parent, our project inherits a huge set of sensible
+        default configurations from Spring Boot — things like:
+          - Which versions of common libraries to use (so they all work together).
+          - Default compiler settings.
+          - Default test runner setup.
+
+        This removes a lot of boilerplate we would otherwise have to write ourselves.
+        Version 3.4.3 is the Spring Boot release we are targeting.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.4.3</version>
+        <relativePath/>
+    </parent>
+
+    <!--
+        Project identity — these three values together uniquely identify this project
+        in the world of Java/Maven tooling.
+
+        groupId:    The organisation or namespace. Matches the website domain reversed.
+        artifactId: The project name. Maven uses this as the filename of the built JAR.
+        version:    0.0.1-SNAPSHOT means "early development, not yet released".
+                    Maven treats SNAPSHOT versions as works-in-progress.
+    -->
+    <groupId>net.andrewnolan</groupId>
+    <artifactId>starwars</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+
+    <!-- A short display name and description for this project. -->
+    <name>starwars</name>
+    <description>Star Wars Browser — Java/Spring Boot POC</description>
+
+    <properties>
+        <!--
+            Require Java 21. This ensures the project is compiled and run with
+            Java 21 features available. Maven will fail the build if an older
+            Java version is detected.
+        -->
+        <java.version>21</java.version>
+    </properties>
+
+    <dependencies>
+        <!--
+            spring-boot-starter-web is the single library that gives us everything
+            we need to build a web application:
+              - An embedded Tomcat web server (no separate server installation needed).
+              - Spring MVC for handling HTTP requests with @RestController, etc.
+              - Jackson for converting Java objects to and from JSON automatically.
+              - A handful of other Spring utilities.
+
+            The version number is deliberately omitted here — it is inherited from
+            the parent POM above, which guarantees a compatible version.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!--
+            Test dependency — only included when running tests, not in the final JAR.
+            Provides: JUnit 5 (Jupiter), Mockito, AssertJ, Spring MockMvc,
+            MockRestServiceServer, and Jackson test utilities.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+                spring-boot-maven-plugin adds a Maven goal called "repackage" that
+                runs automatically during the build. It takes the compiled .jar file
+                and repackages it as a "fat jar" — a single self-contained file that
+                includes all dependencies and an embedded Tomcat server.
+
+                The result is that you can run the whole application with just:
+                  java -jar target/starwars-0.0.1-SNAPSHOT.jar
+
+                No separate server setup required.
+            -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

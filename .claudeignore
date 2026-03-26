@@ -1,0 +1,10 @@
+target/
+*.class
+*.jar
+node_modules/
+dist/
+*.lock
+.git/
+.sfdx/
+.sf/
+.github/

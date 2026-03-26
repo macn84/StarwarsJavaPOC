@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+server/dist/
+client/dist/
+
+# Environment files
+.env
+.env.local
+.env.production
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.claude/
+.sfdx/
+.sf/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Coverage
+coverage/
+*.lcov
+
+#Claude
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/agent-memory-local/
+
+
+DEPLOYMENT.md
+
+# Maven build output
+target/
+
+# Local memory seed
+java-poc-memory-seed.md

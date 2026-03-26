@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+    index.html
+
+    This is the single HTML page that the browser loads when a user visits
+    the Star Wars Browser application.
+
+    It is intentionally very minimal. Almost all of the visible content —
+    the navigation tabs, the cards, the search box, the detail modal — is
+    created dynamically by the React JavaScript application that loads below.
+
+    How this page works:
+      1. The browser downloads this HTML file from the server.
+      2. The browser sees the <script> tag and downloads the compiled React app.
+      3. React "mounts" itself into the empty <div id="root"> element.
+      4. From that point on, React controls everything the user sees.
+
+    The CSS and JavaScript files referenced here are compiled bundles produced
+    by Vite (a frontend build tool). They are stored in the /assets/ folder
+    and served as static files by the Spring Boot server.
+-->
+<html lang="en">
+  <head>
+    <!-- Tell the browser to interpret this page as UTF-8 text.
+         This supports all international characters (accents, symbols, etc.). -->
+    <meta charset="UTF-8" />
+
+    <!-- Tell mobile and tablet browsers to display the page at the device's
+         natural width rather than zooming out to fit a "desktop" layout.
+         This is essential for a good experience on phones. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- A short description of the page used by search engines and when
+         the page is shared as a link on social media. -->
+    <meta name="description" content="Explore the Star Wars universe — browse characters, planets, films, starships, vehicles, and species from the SWAPI database." />
+
+    <!-- The small icon that appears in the browser tab next to the page title.
+         The file favicon.svg should be placed in the root of the static folder. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- The text shown in the browser tab. -->
+    <title>Star Wars Explorer</title>
+
+    <!-- Load the compiled React application JavaScript.
+         "type=module" means the browser loads this as a modern ES module.
+         "crossorigin" is required when using module scripts and is a
+         browser security mechanism. -->
+    <script type="module" crossorigin src="/assets/index-C_wpNU79.js"></script>
+
+    <!-- Load the compiled CSS styles for the application.
+         This file includes the Star Wars theme (black background, gold text),
+         fonts, card layouts, animations, and responsive design rules. -->
+    <link rel="stylesheet" crossorigin href="/assets/index-yTa2byNn.css">
+  </head>
+  <body>
+    <!--
+        This single empty <div> is where the entire React application lives.
+
+        When the JavaScript file loads, React finds this element by its id "root"
+        and renders all of the application's HTML inside it. Before JavaScript
+        runs, this div is completely empty — that is normal and expected.
+    -->
+    <div id="root"></div>
+  </body>
+</html>
